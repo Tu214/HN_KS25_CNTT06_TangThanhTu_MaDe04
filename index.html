@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let seedGames = [
+            { id: 1, name: "Liên Quân", price: 100, genr: "Chiến thuật", distributor: "Sony", quantity: 50 },
+            { id: 2, name: "Mario", price: 200, genr: "Hành động", distributor: "Nintendo", quantity: 100 },
+            { id: 3, name: "Elden Ring", price: 500, genr: "Visual Novel", distributor: "From Software", quantity: 200 },
+            { id: 4, name: "Sikiro", price: 400, genr: "Visual Novel", distributor: "From Software", quantity: 300 },
+        ]
+
+        let addGame = (seedGames) => {
+            let id = prompt("id game")
+            let name = prompt("tên game")
+            let price = +prompt("giá game")
+            let genr = prompt("Thể loại game")
+            let distributor = prompt("Nhà phát hành")
+            let quantity = +prompt("Số lượng")
+
+            let newGame = {
+                id: id,
+                name: name,
+                price: price,
+                genr: genr,
+                distributor: distributor,
+                quantity: quantity
+            }
+            seedGames.push(newGame)
+            alert("Thêm thành công")
+        }
+
+        let viewSeedGames = (seedGames) => {
+            console.table(seedGames)
+        }
+
+        let uppdateGame = (seedGames) => {
+            let nameGame = prompt("Têm game muốn kiểm tra")
+            let foundGame = seedGames.findIndex(game => game.name === nameGame)
+            if (foundGame !== -1) {
+
+            } else {
+                alert("Game chưa tồn tại trong cửa hàng!")
+            }
+        }
+
+        let deleteGame = (seedGames) => {
+            let nameGame = prompt("Têm game muốn kiểm tra")
+            let foundGame = seedGames.findIndex(game => game.name === nameGame)
+            if (foundGame !== -1) {
+                let confirm = window.confirm("Xác nhận xoá game")
+
+                if (confirm) {
+                    seedGames.splice(foundGame, 1)
+                    alert("Xoá game thành công")
+                } else {
+                    alert("Huỷ xoá game")
+                }
+            } else {
+                alert("Tên game không tồn tại")
+            }
+        }
+
+        let findGame = (seedGames) => {
+            let choice = +prompt(
+                `
+                1.Tìm kiếm theo tên game
+                2.Tìm kiếm theo thể loại game
+                `
+            )
+            if (choice === 1) {
+                let nameGame = prompt("Têm game muốn tìm")
+                let foundGame = seedGames.findIndex(game => game.name === nameGame)
+                if (foundGame !== -1) {
+                    let result = `Game tìm thấy là ${seedGames[foundGame].name}\nGiá: ${seedGames[foundGame].price}\nthuộc thể loại: ${seedGames[foundGame].genr}\ndo ${seedGames[foundGame].distributor} phát hành`
+                    console.log(result)
+                } else {
+                    alert("Tên game không tồn tại")
+                }
+            } else if (choice === 2) {
+                let genrGame = prompt("Thể loại game muốn tìm")
+                let foundGame = seedGames.find(game => game.genr === genrGame)
+                if (foundGame !== -1) {
+                    let result = seedGames.filter(game => game.genr === genrGame)
+                    console.table(result)
+                } else {
+                    alert("Tên game không tồn tại")
+                }
+            } else {
+                alert("Lựa chọn không hợp lệ")
+            }
+        }
+
+        let uppdateDistributor = (seedGames) => {
+            let DistributorName = prompt("Hãng game muốn cập nhật")
+            let found = seedGames.findIndex(game => game.distributor === DistributorName)
+            if (found !== -1) {
+                let newDistributor = prompt("Nhập tên hãng mới")
+            } else {
+                alert("Hãng game không tồn tại")
+            }
+        }
+
+        let sortGame = (seedGames) => {
+            let choice = +prompt(
+                `
+                1. Hiển thị danh sách game theo giá tăng dần
+                2. Hiển thị danh sách game theo giá giảm dần
+                `
+            )
+
+            if (choice === 1) {
+                seedGames.sort((a, b) => { a.price - b.price })
+                console.table(seedGames)
+            } else if (choice === 2) {
+                seedGames.sort((a, b) => { b.price - a.price })
+                console.table(seedGames)
+            } else {
+                alert("Lựa chon không hợp lệ")
+            }
+        }
+
+        let gameSales = (seedGames) => {
+            let nameGame = prompt("Têm game muốn bán")
+            let foundGame = seedGames.findIndex(game => game.name === nameGame)
+
+        }
+
+        let choice
+        do {
+            choice = +prompt(
+                `
+                1.Thêm game
+                2.Hiển thị danh sách game
+                3.Cập nhật thông tin game
+                4.Xoá game
+                5.Cập nhật hãng game
+                6.Tìm game  
+                7.Sắp xếp game theo giá
+                8.Bán game
+                0.Thoát
+                `
+            )
+            switch (choice) {
+                case 1:
+                    addGame(seedGames);
+                    break;
+                case 2:
+                    viewSeedGames(seedGames);
+                    break;
+                case 3:
+                    uppdateGame(seedGames);
+                    break;
+                case 4:
+                    deleteGame(seedGames);
+                    break;
+                case 5:
+                    uppdateDistributor(seedGames);
+                    break;
+                case 6:
+                    findGame(seedGames);
+                    break;
+                case 7:
+                    sortGame(seedGames);
+                    break;
+                case 8:
+                    gameSales(seedGames);
+                    break;
+                case 0:
+                    alert("Thoát chương trình")
+                    break;
+                default:
+                    alert("Lựa chọn không hợp lệ")
+                    break;
+            }
+        } while (choice !== 0);
+    </script>
+</body>
+
+</html>
